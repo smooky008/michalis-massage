@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michalis Massage — Aradippou, Larnaca</title>
+<meta name="description" content="Premium therapeutic massage for women and men in Aradippou, Larnaca — studio sessions or at-home visits. By appointment only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#16100a; --bg2:#1e1710; --ink:#ece3d3; --ink-dim:rgba(236,227,211,.72);
+    --ink-faint:rgba(236,227,211,.55); --gold:#c99a5b; --gold-hi:#e0b877;
+    --line:rgba(201,154,91,.22); --line-soft:rgba(201,154,91,.18); --dark:#1a130c;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jost',sans-serif}
+  a{color:var(--gold)} a:hover{color:var(--gold-hi)}
+  img{max-width:100%}
+  .serif{font-family:'Cormorant Garamond',serif}
+
+  /* ---------- Header ---------- */
+  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 40px;border-bottom:1px solid var(--line);background:rgba(22,16,10,.92);backdrop-filter:blur(8px)}
+  .nav-logo{text-decoration:none;color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.14em;white-space:nowrap}
+  .nav-logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:28px;font-size:13px;letter-spacing:.12em;flex-wrap:wrap;justify-content:center}
+  .nav-links a{text-decoration:none;color:var(--ink-dim)}
+  .nav-links a:hover{color:var(--gold)}
+  .btn-outline{text-decoration:none;color:var(--gold);border:1px solid rgba(201,154,91,.55);padding:11px 24px;font-size:13px;letter-spacing:.12em;white-space:nowrap;flex-shrink:0;background:none;cursor:pointer;transition:all .15s}
+  .btn-outline:hover{background:var(--gold);color:var(--dark)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;height:640px;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,#16100a 22%,rgba(22,16,10,.72) 55%,rgba(22,16,10,.25))}
+  .hero-inner{position:relative;max-width:640px;padding:110px 0 0 60px}
+  .kicker{font-size:12.5px;letter-spacing:.28em;color:var(--gold);margin-bottom:22px}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:74px;line-height:1.04;font-weight:500;margin:0;text-wrap:pretty}
+  .hero p{font-size:17.5px;font-weight:300;line-height:1.65;color:rgba(236,227,211,.78);margin:26px 0 36px;max-width:480px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-solid{text-decoration:none;display:inline-block;background:var(--gold);color:var(--dark);padding:15px 30px;font-size:13.5px;letter-spacing:.1em;font-weight:500;border:none;cursor:pointer;transition:all .15s}
+  .btn-solid:hover{background:var(--gold-hi);color:var(--dark)}
+  .btn-ghost{text-decoration:none;display:inline-block;border:1px solid rgba(236,227,211,.3);padding:15px 30px;font-size:13.5px;letter-spacing:.1em;color:rgba(236,227,211,.85);transition:all .15s}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:28px 24px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:34px;color:var(--gold)}
+  .stat small{font-size:12px;letter-spacing:.16em;color:rgba(236,227,211,.6)}
+
+  /* ---------- Services ---------- */
+  .services{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:40px 60px;padding:80px 60px;scroll-margin-top:90px}
+  .services h2{font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1.1;font-weight:500;margin:0}
+  .services .lead{font-size:14.5px;font-weight:300;line-height:1.7;color:rgba(236,227,211,.66);margin-top:20px}
+  .price-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 46px;align-content:start;min-width:0}
+  .price-row{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);min-width:0}
+  .price-row .nm{font-family:'Cormorant Garamond',serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .price-row .du{font-size:11px;color:rgba(236,227,211,.5);letter-spacing:.1em}
+  .price-row .dots{flex:1;border-bottom:1px dotted rgba(201,154,91,.35);transform:translateY(-5px)}
+  .price-row .pr{color:var(--gold);font-size:17px;white-space:nowrap}
+
+  /* ---------- Gallery ---------- */
+  .gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 60px;scroll-margin-top:90px}
+  .gallery img{width:100%;height:300px;object-fit:cover;display:block}
+
+  /* ---------- Reviews ---------- */
+  .reviews{padding:80px 60px;scroll-margin-top:90px}
+  .reviews .kicker{text-align:center;margin-bottom:36px}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{background:rgba(255,255,255,.04);border:1px solid var(--line-soft);padding:30px}
+  .review .stars{color:var(--gold);letter-spacing:.2em;font-size:13px}
+  .review p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.5;margin:14px 0 18px}
+  .review .who{font-size:12px;letter-spacing:.16em;color:var(--ink-faint)}
+
+  /* ---------- Booking ---------- */
+  .booking{padding:70px 60px;background:var(--bg2);border-top:1px solid var(--line);scroll-margin-top:90px}
+  .booking h2{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:500;margin:0 0 8px}
+  .booking .sub{font-size:14px;font-weight:300;color:rgba(236,227,211,.6);margin:0 0 34px}
+  .step-label{font-size:12px;letter-spacing:.2em;color:var(--ink-faint);margin-bottom:12px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .chip{font-family:'Jost',sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;font-size:13.5px;white-space:nowrap;line-height:1.2;border:1px solid rgba(201,154,91,.4);background:rgba(255,255,255,.05);color:#e8ddcf;transition:all .15s}
+  .chip:hover{border-color:var(--gold)}
+  .chip.sel{border-color:var(--gold);background:var(--gold);color:var(--dark)}
+  .daypill{font-family:'Jost',sans-serif;min-width:56px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 8px;border-radius:14px;border:1px solid rgba(201,154,91,.4);background:rgba(255,255,255,.05);color:#e8ddcf;cursor:pointer;transition:all .15s}
+  .daypill:hover{border-color:var(--gold)}
+  .daypill.sel{border-color:var(--gold);background:var(--gold);color:var(--dark)}
+  .daypill.dis{opacity:.3;cursor:default;pointer-events:none}
+  .daypill .dw{font-size:10.5px;letter-spacing:.12em;opacity:.75}
+  .daypill .dn{font-size:18px;font-weight:500}
+  .daypill .dm{font-size:10px;opacity:.6}
+  .field{font-family:'Jost',sans-serif;background:rgba(255,255,255,.05);border:1px solid rgba(201,154,91,.4);color:var(--ink);padding:13px 18px;font-size:14.5px;width:340px;max-width:100%;outline:none}
+  .field:focus{border-color:var(--gold)}
+  .field::placeholder{color:rgba(236,227,211,.4)}
+  .fields{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .book-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(201,154,91,.25);padding-top:26px;flex-wrap:wrap}
+  .summary{font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;color:rgba(236,227,211,.85)}
+  .confirm-btn{font-family:'Jost',sans-serif;border:none;border-radius:2px;background:var(--gold);color:var(--dark);padding:15px 26px;font-size:13px;font-weight:600;letter-spacing:.08em;white-space:nowrap;cursor:default;opacity:.35}
+  .confirm-btn.ready{cursor:pointer;opacity:1}
+  .confirm-btn.ready:hover{background:var(--gold-hi)}
+  .notice{margin-top:18px;padding:14px 18px;border:1px solid rgba(201,154,91,.4);background:rgba(201,154,91,.08);font-size:13.5px;color:#e6cfa6;line-height:1.6;display:none}
+  .notice a{color:var(--gold-hi)}
+  .notice.err{border-color:rgba(220,120,90,.5);color:#e8b09a;background:rgba(220,120,90,.08)}
+
+  /* ---------- Contact ---------- */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:70px;padding:76px 60px;scroll-margin-top:90px}
+  .hours-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(201,154,91,.15);font-size:15px;font-weight:300}
+  .hours-row:last-of-type{border-bottom:none}
+  .hours-row .t{color:var(--gold)}
+  .hours-row .closed{color:rgba(236,227,211,.45)}
+  .contact .note{font-size:13px;color:var(--ink-faint);margin-top:16px}
+  .contact h3{font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1.3;font-weight:500;margin:0}
+  .contact .addr{font-size:14.5px;font-weight:300;line-height:1.7;color:rgba(236,227,211,.66);margin-top:16px}
+  .ig-link{display:inline-block;margin-top:14px;font-size:14.5px;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,154,91,.5);padding-bottom:2px}
+
+  .footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:26px 60px;border-top:1px solid var(--line);font-size:12.5px;letter-spacing:.1em;color:rgba(236,227,211,.5);flex-wrap:wrap}
+  .footer a{color:var(--gold);text-decoration:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .services{grid-template-columns:1fr}
+    .review-grid{grid-template-columns:1fr}
+    .contact{grid-template-columns:1fr;gap:50px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:720px){
+    .nav{padding:16px 20px;flex-wrap:wrap}
+    .nav-links{display:none}
+    .hero{height:560px}
+    .hero-inner{padding:70px 24px 0}
+    .hero h1{font-size:52px}
+    .services,.reviews,.booking,.contact{padding-left:24px;padding-right:24px}
+    .gallery{padding:0 24px;grid-template-columns:1fr}
+    .gallery img{height:220px}
+    .footer{padding:22px 24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="nav-logo">MICHALIS <span>MASSAGE</span></a>
+  <nav class="nav-links">
+    <a href="#services">SERVICES</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#reviews">REVIEWS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <a href="#booking" class="btn-outline">BOOK NOW</a>
+</header>
+
+<section id="top" class="hero">
+  <img src="assets/photos/p1.png" alt="Massage studio">
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="kicker">ARADIPPOU · LARNACA — STUDIO &amp; AT-HOME</div>
+    <h1>The art of<br>letting go.</h1>
+    <p>Premium therapeutic massage for women and men — fifteen years of practiced hands, in a quiet studio or the comfort of your own home. By appointment only.</p>
+    <div class="hero-cta">
+      <a href="#booking" class="btn-solid">BOOK AN APPOINTMENT</a>
+      <a href="#services" class="btn-ghost">VIEW SERVICES</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><b>15+</b><small>YEARS OF EXPERIENCE</small></div>
+  <div class="stat"><b>WMF</b><small>CERTIFIED PRACTITIONER</small></div>
+  <div class="stat"><b>2</b><small>SETTINGS — STUDIO &amp; HOME</small></div>
+  <div class="stat"><b>1:1</b><small>BY APPOINTMENT ONLY</small></div>
+</section>
+
+<section id="services" class="services">
+  <div>
+    <div class="kicker" style="margin-bottom:16px">SERVICES</div>
+    <h2>Treatments &amp; pricing</h2>
+    <p class="lead">Every session is tailored — pressure, focus areas and oils adjusted to you. Home visits: Larnaca &amp; Ayia Napa +€10, Limassol &amp; Nicosia +€15, Paphos +€30.</p>
+    <a href="#booking" class="btn-outline" style="display:inline-block;margin-top:24px;padding:12px 26px;font-size:12.5px">BOOK A TREATMENT</a>
+  </div>
+  <div class="price-cols" id="priceCols"></div>
+</section>
+
+<section id="gallery" class="gallery">
+  <img src="assets/photos/p2.png" alt="Studio treatment">
+  <img src="assets/photos/p6.png" alt="Massage session">
+  <img src="assets/photos/p7.png" alt="Back massage">
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="kicker">WHAT CLIENTS SAY</div>
+  <div class="review-grid">
+    <div class="review"><div class="stars">★★★★★</div><p>“Best deep tissue in Larnaca. My shoulders finally let go after months at a desk.”</p><div class="who">ELENA K.</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>“Professional from start to finish. He set up at my home and it felt like a five-star spa.”</p><div class="who">ANDREAS P.</div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>“Strong, precise hands. As a gym regular, this is now part of my routine.”</p><div class="who">MARIOS C.</div></div>
+  </div>
+</section>
+
+<section id="booking" class="booking">
+  <div class="kicker" style="margin-bottom:10px">BOOKING</div>
+  <h2>Request an appointment</h2>
+  <p class="sub">Pick what suits you — Michalis confirms every request personally.</p>
+
+  <div class="step-label">1 · TREATMENT</div>
+  <div class="chip-row" id="svcChips"></div>
+
+  <div class="step-label">2 · DAY</div>
+  <div class="chip-row" id="dayChips" style="gap:8px"></div>
+
+  <div class="step-label">3 · TIME</div>
+  <div class="chip-row" id="timeChips"></div>
+
+  <div class="step-label">4 · WHERE</div>
+  <div class="chip-row" id="locChips" style="margin-bottom:24px"></div>
+
+  <div class="step-label">5 · YOUR DETAILS</div>
+  <div class="fields">
+    <input class="field" id="nameField" placeholder="Your name" autocomplete="name">
+    <input class="field" id="contactField" placeholder="Phone or Instagram (so Michalis can confirm)" autocomplete="tel">
+  </div>
+
+  <div class="book-footer">
+    <div class="summary" id="summary">Pick a day and a time to complete your request</div>
+    <button type="button" class="confirm-btn" id="confirmBtn">SEND BOOKING REQUEST</button>
+  </div>
+  <div class="notice" id="notice"></div>
+</section>
+
+<section id="contact" class="contact">
+  <div>
+    <div class="kicker" style="margin-bottom:16px">HOURS</div>
+    <div>
+      <div class="hours-row"><span>Monday — Sunday</span><span class="t">09:00 – 23:00</span></div>
+      <div class="hours-row"><span>Open every day</span><span class="t">By appointment</span></div>
+    </div>
+    <p class="note">Μόνο με ραντεβού — by appointment only.</p>
+  </div>
+  <div>
+    <div class="kicker" style="margin-bottom:16px">LOCATION &amp; CONTACT</div>
+    <h3>Aradippou, Larnaca<br>Cyprus 7104</h3>
+    <p class="addr">The exact studio address is shared when your appointment is confirmed. Home visits available in Larnaca, Ayia Napa, Limassol, Nicosia and Paphos.</p>
+    <a class="ig-link" href="https://instagram.com/massage_larnaca_michalis" target="_blank" rel="noopener">@massage_larnaca_michalis — fastest reply on Instagram DM</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>MICHALIS MASSAGE — LARNACA</span>
+  <a href="https://instagram.com/massage_larnaca_michalis" target="_blank" rel="noopener">@massage_larnaca_michalis</a>
+</footer>
+
+<script>
+/* ================= CONFIG =================
+   BOOKING_ENDPOINT: paste the Google Apps Script "Web app" URL here
+   (see backend/Code.gs + SETUP.md). While it is empty, the site falls
+   back to the Instagram-DM flow so it still works. */
+const CONFIG = {
+  BOOKING_ENDPOINT: 'https://script.google.com/macros/s/AKfycbw3DaGvlmMCCa-nVajZpl7MKH7mq-Wqfs07AJYr1o6ssQwyIaKs6uhn1tnTMPCqazwR/exec',
+  IG_DM: 'https://ig.me/m/massage_larnaca_michalis',
+  START_HOUR: 9,
+  END_HOUR: 23,      // open every day 09:00–23:00
+  DAYS_AHEAD: 14,
+  SLOT_MINUTES: 90
+};
+
+/* home-visit areas and surcharges */
+const AREAS = [
+  { id: 'studio',   label: 'Studio — Aradippou',   fee: 0  },
+  { id: 'larnaca',  label: 'At home — Larnaca',    fee: 10 },
+  { id: 'ayianapa', label: 'At home — Ayia Napa',  fee: 10 },
+  { id: 'limassol', label: 'At home — Limassol',   fee: 15 },
+  { id: 'nicosia',  label: 'At home — Nicosia',    fee: 15 },
+  { id: 'paphos',   label: 'At home — Paphos',     fee: 30 }
+];
+
+const SVCS = [
+  ['Swedish','60′',70],['Relaxing Full-Body','60′',80],['Deep Tissue','60′',60],['Thai','60′',80],
+  ['Tantra','70′',150],['Hot Stone','60′',120],['Aromatherapy','60′',130],['Reflexology / Foot','60′',130],
+  ['Shiatsu','60′',80],['Lomi Lomi Hawaiian','60′',100],['Sports','60′',100],['Therapeutic','60′',100],
+  ['Facial','30′',40],['Head, Neck & Shoulders','30′',50],['Bamboo','60′',100],['4 Hands','60′',100],
+  ['Lymphatic Drainage','90′',150],['Infant','60′',80],['Prenatal','60′',100],['Korean / Tui Na','60′',100],
+  ['Body to Body','70′',150]
+];
+const DOW = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+
+const state = { svc: 0, day: null, time: null, loc: 'studio' };
+const $ = id => document.getElementById(id);
+
+/* ----- price list ----- */
+$('priceCols').innerHTML = SVCS.map(s =>
+  `<div class="price-row"><span class="nm">${s[0]}</span><span class="du">${s[1].replace('′',' MIN')}</span><span class="dots"></span><span class="pr">€${s[2]}</span></div>`
+).join('');
+
+/* ----- service chips ----- */
+function renderSvcChips(){
+  $('svcChips').innerHTML = SVCS.map((s,i) =>
+    `<button type="button" class="chip${state.svc===i?' sel':''}" data-i="${i}">${s[0]} · ${s[1]} · €${s[2]}</button>`
+  ).join('');
+}
+$('svcChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.svc = +b.dataset.i; renderSvcChips(); update();
+});
+
+/* ----- day pills (next N days, open every day) ----- */
+const days = [];
+for (let i = 1; i <= CONFIG.DAYS_AHEAD; i++) {
+  const d = new Date(); d.setDate(d.getDate() + i);
+  days.push(d);
+}
+function renderDayChips(){
+  $('dayChips').innerHTML = days.map((d,i) => {
+    const sel = state.day === i;
+    return `<button type="button" class="daypill${sel?' sel':''}" data-i="${i}">
+      <span class="dw">${DOW[d.getDay()]}</span><span class="dn">${d.getDate()}</span><span class="dm">${d.toLocaleString('en',{month:'short'})}</span></button>`;
+  }).join('');
+}
+$('dayChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.day = +b.dataset.i; state.time = null;
+  renderDayChips(); renderTimeChips(); update();
+});
+
+/* ----- time chips ----- */
+function renderTimeChips(){
+  const endH = CONFIG.END_HOUR;
+  let html = '';
+  for (let m = CONFIG.START_HOUR*60; m + 60 <= endH*60; m += CONFIG.SLOT_MINUTES) {
+    const t = `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+    html += `<button type="button" class="chip${state.time===t?' sel':''}" data-t="${t}">${t}</button>`;
+  }
+  $('timeChips').innerHTML = html;
+}
+$('timeChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.time = b.dataset.t; renderTimeChips(); update();
+});
+
+/* ----- location ----- */
+function area(){ return AREAS.find(a => a.id === state.loc); }
+function renderLocChips(){
+  $('locChips').innerHTML = AREAS.map(a =>
+    `<button type="button" class="chip${state.loc===a.id?' sel':''}" data-id="${a.id}">${a.label}${a.fee?` (+€${a.fee})`:''}</button>`
+  ).join('');
+}
+$('locChips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.loc = b.dataset.id; renderLocChips(); update();
+});
+
+$('nameField').addEventListener('input', update);
+$('contactField').addEventListener('input', update);
+
+/* ----- summary + button state ----- */
+function ready(){ return state.day != null && state.time && $('nameField').value.trim(); }
+function dayLabel(){ return state.day == null ? null : days[state.day].toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); }
+function update(){
+  hideNotice();
+  const svc = SVCS[state.svc];
+  if (state.day != null && state.time) {
+    $('summary').textContent = `${svc[0]} · ${svc[1]} — ${dayLabel()}, ${state.time} — ${area().label}`;
+  } else {
+    $('summary').textContent = 'Pick a day and a time to complete your request';
+  }
+  $('confirmBtn').classList.toggle('ready', !!ready());
+}
+
+/* ----- notices ----- */
+function showNotice(html, isErr){
+  const n = $('notice');
+  n.innerHTML = html;
+  n.classList.toggle('err', !!isErr);
+  n.style.display = 'block';
+}
+function hideNotice(){ $('notice').style.display = 'none'; }
+
+/* ----- submit ----- */
+let sending = false;
+$('confirmBtn').addEventListener('click', async () => {
+  if (sending) return;
+  if (!ready()) {
+    if (state.day == null || !state.time) showNotice('Please pick a day and a time first.', true);
+    else showNotice('Please tell Michalis your name (step 5).', true);
+    return;
+  }
+  const svc = SVCS[state.svc];
+  const ar = area();
+  const booking = {
+    service: svc[0], duration: svc[1].replace('′',' min'), price: '€' + svc[2] + (ar.fee ? ` + €${ar.fee} home visit` : ''),
+    day: dayLabel(), date: days[state.day].toISOString().slice(0,10), time: state.time,
+    location: ar.label,
+    name: $('nameField').value.trim(), contact: $('contactField').value.trim() || '—'
+  };
+
+  if (CONFIG.BOOKING_ENDPOINT) {
+    sending = true;
+    $('confirmBtn').textContent = 'SENDING…';
+    try {
+      await fetch(CONFIG.BOOKING_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(booking).toString()
+      });
+      showNotice(`Thank you, ${booking.name}! Your request was sent — Michalis will confirm your ${booking.service} on ${booking.day} at ${booking.time} personally. Prefer DM? <a href="${CONFIG.IG_DM}" target="_blank" rel="noopener">Message him on Instagram</a>.`);
+    } catch (err) {
+      showNotice(`Something went wrong sending your request. Please <a href="${CONFIG.IG_DM}" target="_blank" rel="noopener">message Michalis directly on Instagram</a> instead.`, true);
+    }
+    sending = false;
+    $('confirmBtn').textContent = 'SEND BOOKING REQUEST';
+  } else {
+    /* fallback: Instagram DM flow (works before the backend is configured) */
+    const msg = `Hi Michalis! I'd like to book: ${booking.service} (${booking.duration}, ${booking.price}) on ${booking.day} at ${booking.time} — ${booking.location}. My name is ${booking.name}.${booking.contact !== '—' ? ' Contact: ' + booking.contact + '.' : ''}`;
+    try { await navigator.clipboard.writeText(msg); } catch (e) {}
+    window.open(CONFIG.IG_DM, '_blank');
+    showNotice('Your request was copied to the clipboard — paste it in the Instagram chat that just opened. Michalis will confirm your time personally.');
+  }
+});
+
+renderSvcChips();
+renderDayChips();
+renderTimeChips();
+renderLocChips();
+update();
+</script>
+</body>
+</html>
