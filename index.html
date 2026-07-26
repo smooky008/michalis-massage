@@ -179,7 +179,7 @@
   <div>
     <div class="kicker" style="margin-bottom:16px">SERVICES</div>
     <h2>Treatments &amp; pricing</h2>
-    <p class="lead">Every session is tailored — pressure, focus areas and oils adjusted to you. Home visits: Larnaca &amp; Ayia Napa +€10, Limassol &amp; Nicosia +€15, Paphos +€30.</p>
+    <p class="lead">Every session is tailored — pressure, focus areas and oils adjusted to you. Home visits are free across Larnaca — Ayia Napa +€35, Nicosia +€40, Limassol +€45, Paphos +€70.</p>
     <a href="#booking" class="btn-outline" style="display:inline-block;margin-top:24px;padding:12px 26px;font-size:12.5px">BOOK A TREATMENT</a>
   </div>
   <div class="price-cols" id="priceCols"></div>
@@ -269,11 +269,11 @@ const CONFIG = {
 /* home-visit areas and surcharges */
 const AREAS = [
   { id: 'studio',   label: 'Studio — Aradippou',   fee: 0  },
-  { id: 'larnaca',  label: 'At home — Larnaca',    fee: 10 },
-  { id: 'ayianapa', label: 'At home — Ayia Napa',  fee: 10 },
-  { id: 'limassol', label: 'At home — Limassol',   fee: 15 },
-  { id: 'nicosia',  label: 'At home — Nicosia',    fee: 15 },
-  { id: 'paphos',   label: 'At home — Paphos',     fee: 30 }
+  { id: 'larnaca',  label: 'At home — Larnaca',    fee: 0  },
+  { id: 'ayianapa', label: 'At home — Ayia Napa',  fee: 35 },
+  { id: 'limassol', label: 'At home — Limassol',   fee: 45 },
+  { id: 'nicosia',  label: 'At home — Nicosia',    fee: 40 },
+  { id: 'paphos',   label: 'At home — Paphos',     fee: 70 }
 ];
 
 const SVCS = [
@@ -343,7 +343,7 @@ $('timeChips').addEventListener('click', e => {
 function area(){ return AREAS.find(a => a.id === state.loc); }
 function renderLocChips(){
   $('locChips').innerHTML = AREAS.map(a =>
-    `<button type="button" class="chip${state.loc===a.id?' sel':''}" data-id="${a.id}">${a.label}${a.fee?` (+€${a.fee})`:''}</button>`
+    `<button type="button" class="chip${state.loc===a.id?' sel':''}" data-id="${a.id}">${a.label}${a.fee ? ` (+€${a.fee})` : (a.id === 'studio' ? '' : ' (free)')}</button>`
   ).join('');
 }
 $('locChips').addEventListener('click', e => {
