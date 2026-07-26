@@ -81,19 +81,30 @@ Email arrives fast, but Telegram pings like a text message:
 
 Now every booking also pops up instantly on the owner's phone.
 
+### Easier: let the script find your chat id
+
+Steps 2–4 above are where people slip up. Instead, paste
+`backend/TelegramDiagnostic.gs` into the Apps Script project and:
+
+1. Open your bot in Telegram, press **START**, send it "hi".
+2. Pick `telegramAutoFixChatId` from the function dropdown → **Run**.
+3. Read the **Execution log** — it finds your chat id, saves it, and sends a test
+   message. If it arrives, you are done.
+
 ### If the bot stays silent
 
-The two things that trip everyone up:
+Run `telegramDiag` the same way; it names the exact fault. The three usual causes:
 
-- **The chat id is not your phone number.** It is a 9–10 digit number that Telegram
-  issues, found via `getUpdates` in step 3. Entering a phone number gives
-  "chat not found".
+- **The chat id is not the bot token.** A token looks like `123456789:AAE...`;
+  a chat id is a plain number like `812345678`. Pasting the token in makes the bot
+  message *itself* — Telegram replies "the bot can't send messages to bots".
+- **The chat id is not your phone number** either. Telegram issues it separately.
+  A phone number gives "chat not found".
 - **You must press START on your own bot first.** Telegram forbids a bot from
   messaging someone who has never started it.
 
-To see the real reason, paste `backend/TelegramDiagnostic.gs` into the Apps Script
-project, pick `telegramDiag` from the function dropdown, click **Run**, and read the
-**Execution log** — it names the exact fault and the fix.
+Remember: Script Properties are read fresh on every booking, so fixing the chat id
+takes effect **immediately** — no redeployment and no change to the website.
 
 ---
 
